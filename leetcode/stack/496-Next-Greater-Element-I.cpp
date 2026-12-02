@@ -1,26 +1,26 @@
 class Solution {
 public:
     vector<int> nextGreaterElement(vector<int>& nums1, vector<int>& nums2) {
-        vector<int> ans;
-        int n = nums1.size();
-        int m = nums2.size();
-        for(int i =0;i<n;i++){
-            int idx = -1;
-            for(int j =0;j<m;j++){
-                if(nums1[i] == nums2[j]){
-                    idx = j;
-                    break;
-                }
-            }
-            int nge = -1;
-            for(int j=idx+1;j<m;j++){
-                if(nums2[j] >nums1[i]){
-                    nge = nums2[j];
-                    break;
-                }
-            }
-            ans.push_back(nge);
+        stack<int> st;
+        vector<int>nge(nums2.size(),-1);
 
+        for(int i = nums2.size()-1;i >= 0;i--){
+            while(!st.empty() && st.top() <= nums2[i]){
+                st.pop();
+            }
+            if(!st.empty()){
+                nge[i] = st.top();
+            }
+            st.push(nums2[i]);
+        }
+        vector<int> ans;
+        for(int i =0;i<nums1.size();i++){
+            for(int j =0;j<nums2.size();j++){
+                if(nums2[j] == nums1[i]){
+                    ans.push_back(nge[j]);
+                    break;
+                }
+            }
         }
         return ans;
     }
