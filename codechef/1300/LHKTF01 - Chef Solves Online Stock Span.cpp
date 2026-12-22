@@ -1,16 +1,18 @@
 vector<int> calculateStockSpan(vector<int>& prices) {
     int n = prices.size();
-    vector<int>ans(n,1);
+    vector<int>pge(n,-1);
+    vector<int> ans(n);
+    stack<int>st;
     for(int i =0;i<n;i++){
-        int cnt = 1;
-        for(int j = i-1; j >=0;j--){
-            if(prices[j] <= prices[i]){
-                cnt++;
-            } else {
-                break;
-            }
+        while(!st.empty() && prices[st.top()] <= prices[i]){
+            st.pop();
         }
-        ans[i] = cnt;
+        if(!st.empty()){
+            pge[i] = st.top();
+        }
+        ans[i] = i - pge[i];
+        st.push(i);
     }
     return ans;
+    
 }
